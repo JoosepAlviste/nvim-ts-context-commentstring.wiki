@@ -56,7 +56,7 @@ require('Comment').setup {
 }
 ```
 
-### [`mini.comment`](https://github.com/echasnovski/mini.nvim#minicomment)
+### [`mini.comment`](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-comment.md)
 
 After disabling the default autocmd, configure `mini.comment` to trigger the `commentstring` updating logic by supplying custom `config.hooks.pre`:
 
