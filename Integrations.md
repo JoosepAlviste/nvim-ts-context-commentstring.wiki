@@ -21,7 +21,7 @@ require('nvim-treesitter.configs').setup {
 
 ### [`kommentary`](https://github.com/b3nj5m1n/kommentary)
 
-After disabling the default autocmd, configure `kommentary` to trigger the `commentstring` updating logic with its `hook_function` configuration:
+After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `kommentary` to trigger the `commentstring` updating logic with its `hook_function` configuration:
 
 ```lua
 require('kommentary.config').configure_language('default', {
@@ -35,7 +35,7 @@ require('kommentary.config').configure_language('default', {
 
 ### [`nvim-comment`](https://github.com/terrortylor/nvim-comment)
 
-After disabling the default autocmd, configure `nvim_comment` to trigger the `commentstring` updating logic with its `hook` configuration:
+After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `nvim_comment` to trigger the `commentstring` updating logic with its `hook` configuration:
 
 ```lua
 require('nvim_comment').setup {
@@ -47,7 +47,7 @@ require('nvim_comment').setup {
 
 ### [`Comment.nvim`](https://github.com/numToStr/Comment.nvim)
 
-After disabling the default autocmd, configure `Comment.nvim` to trigger the `commentstring` updating logic 
+After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `Comment.nvim` to trigger the `commentstring` updating logic 
 with its `pre_hook` configuration:
 
 ```lua
@@ -58,7 +58,7 @@ require('Comment').setup {
 
 ### [`mini.comment`](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-comment.md)
 
-After disabling the default autocmd, configure `mini.comment` to trigger the `commentstring` updating logic by supplying custom `config.hooks.pre`:
+After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `mini.comment` to trigger the `commentstring` updating logic by supplying custom `config.hooks.pre`:
 
 ```lua
 require('mini.comment').setup {
