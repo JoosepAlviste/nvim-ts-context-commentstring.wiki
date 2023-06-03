@@ -58,13 +58,13 @@ require('Comment').setup {
 
 ### [`mini.comment`](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-comment.md)
 
-After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `mini.comment` to trigger the `commentstring` updating logic by supplying custom `config.hooks.pre`:
+After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configure `mini.comment` to trigger the `commentstring` updating logic by supplying `custom_commentstring` function:
 
 ```lua
 require('mini.comment').setup {
-  hooks = {
-    pre = function()
-      require('ts_context_commentstring.internal').update_commentstring()
+  options = {
+    custom_commentstring = function()
+      return require('ts_context_commentstring.internal').calculate_commentstring() or vim.bo.commentstring
     end,
   },
 }
