@@ -1,4 +1,4 @@
-For some commenting plugins, it's possible to trigger the `commentstring` calculation only when it is actually needed, i.e, only when commenting. It is recommended to use an integration as triggering the `commentstring` calculation on the `CursorHold` autocommand is not very efficient.
+For some commenting plugins, it's possible to trigger the `commentstring` calculation only when it is actually needed, i.e, only when commenting. It is recommended to use an integration as triggering the `commentstring` calculation on the `CursorHold` autocommand is not very efficient. Also, setting options inside the `CursorHold` autocommand can have [odd side effects](https://github.com/JoosepAlviste/nvim-ts-context-commentstring/issues/73).
 
 Integration with some plugins requires more configuration than others.
 
@@ -10,11 +10,8 @@ Let me know if you'd like to see more integrations for other commenting plugins.
 These plugins allow configuring a hook function that is executed before commenting. For each of them, disabling the default autocmd is required:
 
 ```lua
-require('nvim-treesitter.configs').setup {
-  context_commentstring = {
-    enable = true,
-    enable_autocmd = false,
-  },
+require('ts_context_commentstring').setup {
+  enable_autocmd = false,
 }
 ```
 
@@ -28,7 +25,7 @@ require('kommentary.config').configure_language('default', {
   single_line_comment_string = 'auto',
   multi_line_comment_strings = 'auto',
   hook_function = function()
-    require('ts_context_commentstring.internal').update_commentstring()
+    require('ts_context_commentstring').update_commentstring()
   end,
 })
 ```
@@ -40,7 +37,7 @@ After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configu
 ```lua
 require('nvim_comment').setup {
   hook = function()
-    require('ts_context_commentstring.internal').update_commentstring()
+    require('ts_context_commentstring').update_commentstring()
   end,
 }
 ```
@@ -64,7 +61,7 @@ After [disabling the default autocmd](#plugins-with-a-pre-comment-hook), configu
 require('mini.comment').setup {
   options = {
     custom_commentstring = function()
-      return require('ts_context_commentstring.internal').calculate_commentstring() or vim.bo.commentstring
+      return require('ts_context_commentstring').calculate_commentstring() or vim.bo.commentstring
     end,
   },
 }
