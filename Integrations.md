@@ -1,8 +1,30 @@
-For some commenting plugins, it's possible to trigger the `commentstring` calculation only when it is actually needed, i.e, only when commenting. It is recommended to use an integration as triggering the `commentstring` calculation on the `CursorHold` autocommand is not very efficient. Also, setting options inside the `CursorHold` autocommand can have [odd side effects](https://github.com/JoosepAlviste/nvim-ts-context-commentstring/issues/73).
+For the native commenting feature and some commenting plugins, it's possible to trigger the `commentstring` calculation only when it is actually needed, i.e, only when commenting. It is recommended to use an integration as triggering the `commentstring` calculation on the `CursorHold` autocommand is not very efficient. Also, setting options inside the `CursorHold` autocommand can have [odd side effects](https://github.com/JoosepAlviste/nvim-ts-context-commentstring/issues/73).
 
 Integration with some plugins requires more configuration than others.
 
 Let me know if you'd like to see more integrations for other commenting plugins. A PR is always appreciated :)
+
+
+## Native commenting in Neovim 0.10
+
+Neovim now has built-in support for commenting lines. First, disable the `CursorHold` autocommand of this plugin:
+
+```lua
+require('ts_context_commentstring').setup {
+  enable_autocmd = false,
+}
+```
+
+Then, override the Neovim internal `get_option` function which is called whenever the `commentstring` is requested:
+
+```lua
+local get_option = vim.filetype.get_option
+vim.filetype.get_option = function(filetype, option)
+  return option == "commentstring"
+    and require("ts_context_commentstring.internal").calculate_commentstring()
+    or get_option(filetype, option)
+end
+```
 
 
 ## Plugins with a pre-comment hook
