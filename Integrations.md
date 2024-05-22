@@ -15,7 +15,7 @@ require('ts_context_commentstring').setup {
 }
 ```
 
-Then, override the Neovim internal `get_option` function which is called whenever the `commentstring` is requested:
+Then, anywhere in your config, override the Neovim internal `get_option` function which is called whenever the `commentstring` is requested:
 
 ```lua
 local get_option = vim.filetype.get_option
